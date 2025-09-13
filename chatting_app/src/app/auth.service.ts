@@ -7,7 +7,8 @@ import { JwtHelperService } from '@auth0/angular-jwt';
   providedIn: 'root'
 })
 export class AuthService {
-  private API_URL = 'http://localhost:5000';
+  // private API_URL = 'http://localhost:5000';
+  private API_URL = 'https://messaging-app-backend-2.onrender.com';
   private TOKEN_KEY = 'token';  // define token key
 
   private jwtHelper = new JwtHelperService();

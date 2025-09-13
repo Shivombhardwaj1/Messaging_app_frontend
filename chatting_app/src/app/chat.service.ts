@@ -8,7 +8,8 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 })
 export class ChatService {
   private socket: Socket;
-  private readonly SERVER_URL = 'http://localhost:5000';
+  // private readonly SERVER_URL = 'http://localhost:5000';
+  private  readonly SERVER_URL = 'https://messaging-app-backend-2.onrender.com';
 
   constructor(private http: HttpClient) {
     this.socket = io(this.SERVER_URL);
