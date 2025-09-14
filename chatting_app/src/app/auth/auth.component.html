@@ -1,8 +1,38 @@
-<div class="auth-box">
-  <h2>Login / Register</h2>
-  <input [(ngModel)]="username" placeholder="Username" />
-  <input [(ngModel)]="password" type="password" placeholder="Password" />
-  <button (click)="register()">Register</button>
-  <button (click)="login()">Login</button>
-  <p *ngIf="msg">{{ msg }}</p>
+<div class="auth-container">
+  <div class="auth-box">
+    <div class="logo">
+      <img src="https://img.icons8.com/color/96/000000/user.png" alt="Logo" />
+    </div>
+
+    <h2 class="title">Welcome Back 👋</h2>
+    <p class="subtitle">Login or create a new account</p>
+
+    <div class="form-group">
+      <input [(ngModel)]="username" placeholder="Username" />
+    </div>
+
+    <div class="form-group">
+      <input [(ngModel)]="password" type="password" placeholder="Password" />
+    </div>
+
+    <div class="btn-group">
+      <button class="btn register" (click)="register()">Register</button>
+      <button class="btn login" (click)="login()">Login</button>
+    </div>
+
+    <div class="divider">
+      <span>OR</span>
+    </div>
+
+    <button class="btn social-login">
+      <img src="https://img.icons8.com/color/24/000000/google-logo.png" />
+      Continue with Google
+    </button>
+
+    <p class="extra">
+      Forgot your password? <a href="#">Reset here</a>
+    </p>
+
+    <p *ngIf="msg" class="message">{{ msg }}</p>
+  </div>
 </div>

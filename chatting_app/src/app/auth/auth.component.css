@@ -1,102 +1,181 @@
-/* Container */
-:host {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 100vh;
-  background: linear-gradient(135deg, #667eea, #764ba2);
-  font-family: Arial, sans-serif;
-  padding: 20px;
-}
-
-/* Card */
-.auth-box {
-  background: #fff;
-  padding: 30px;
-  border-radius: 12px;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
-  width: 100%;
-  max-width: 400px;
-  text-align: center;
+/* Reset default browser styles */
+* {
+  margin: 0;
+  padding: 0;
   box-sizing: border-box;
 }
 
-/* Heading */
-h2 {
-  margin-bottom: 20px;
-  color: #333;
-  font-size: 22px;
+/* Set up full height and background */
+body, html {
+  height: 100%;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f0f2f5;
 }
 
-/* Inputs */
-input {
+/* Container to center the auth box */
+.auth-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  padding: 0;
+}
+
+/* The actual login box */
+.auth-box {
+  background: #ffffff;
+  padding: 2rem;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
   width: 100%;
-  padding: 12px 14px;
-  margin: 10px 0;
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  outline: none;
-  transition: border 0.3s;
-  font-size: 15px;
+  max-width: 400px;
 }
 
-input:focus {
-  border-color: #667eea;
+/* Logo styling */
+.logo img {
+  display: block;
+  margin: 0 auto 1rem auto;
+  width: 64px;
+  height: 64px;
+}
+
+/* Headings */
+.title {
+  text-align: center;
+  font-size: 1.8rem;
+  margin-bottom: 0.5rem;
+}
+
+.subtitle {
+  text-align: center;
+  font-size: 1rem;
+  color: #666;
+  margin-bottom: 1.5rem;
+}
+
+/* Form input group */
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 0.75rem;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  transition: border-color 0.3s ease;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: #007bff;
 }
 
 /* Buttons */
-button {
-  width: 48%;
-  padding: 12px;
-  margin: 10px 1%;
+.btn-group {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.btn {
+  flex: 1;
+  padding: 0.75rem;
+  font-size: 1rem;
   border: none;
-  border-radius: 8px;
-  font-size: 15px;
-  font-weight: bold;
+  border-radius: 6px;
   cursor: pointer;
-  transition: 0.3s;
+  transition: background-color 0.3s ease;
 }
 
-button:first-of-type {
-  background: #764ba2;
+.btn.register {
+  background-color: #e0e0e0;
+  color: #333;
+}
+
+.btn.register:hover {
+  background-color: #d5d5d5;
+}
+
+.btn.login {
+  background-color: #007bff;
   color: #fff;
 }
 
-button:last-of-type {
-  background: #667eea;
-  color: #fff;
+.btn.login:hover {
+  background-color: #0069d9;
 }
 
-button:hover {
-  opacity: 0.9;
+/* Divider with OR */
+.divider {
+  text-align: center;
+  position: relative;
+  margin: 1.25rem 0;
 }
 
-/* Message */
-p {
-  margin-top: 15px;
-  color: #444;
-  font-size: 14px;
+.divider span {
+  background: #fff;
+  padding: 0 10px;
+  position: relative;
+  z-index: 1;
+  color: #999;
+  font-size: 0.9rem;
 }
 
-/* 🔹 Responsive Styles */
-@media (max-width: 600px) {
-  .auth-box {
-    padding: 20px;
-    border-radius: 10px;
-  }
+.divider::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  height: 1px;
+  width: 100%;
+  background: #ccc;
+  z-index: 0;
+}
 
-  h2 {
-    font-size: 20px;
-  }
+/* Google login button */
+.btn.social-login {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background-color: #fff;
+  border: 1px solid #ccc;
+  padding: 0.75rem;
+  font-size: 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
 
-  input {
-    font-size: 14px;
-    padding: 10px;
-  }
+.btn.social-login:hover {
+  background-color: #f1f1f1;
+}
 
-  button {
-    width: 100%;
-    margin: 8px 0;
-    font-size: 14px;
-  }
+/* Forgot password / extra text */
+.extra {
+  text-align: center;
+  font-size: 0.9rem;
+  color: #666;
+  margin-top: 1rem;
+}
+
+.extra a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+.extra a:hover {
+  text-decoration: underline;
+}
+
+/* Message display (like success or error) */
+.message {
+  text-align: center;
+  color: #d9534f; /* You can change to green or blue for other types */
+  margin-top: 1rem;
+  font-size: 0.95rem;
 }

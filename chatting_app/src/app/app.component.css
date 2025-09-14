@@ -1,0 +1,20 @@
+/* Reset all margins and paddings */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Make html and body full height */
+html, body {
+  height: 100%;
+  width: 100%;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* Optional: remove spacing in Angular root component */
+app-root {
+  display: flex;
+  height: 100%;
+  width: 100%;
+}
